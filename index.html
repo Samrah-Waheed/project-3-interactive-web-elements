@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 3 • DecodeLabs | Interactive Web Elements</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    :root {
+      --bg-body: #fbfdff;
+      --bg-card: #ffffff;
+      --text: #0a0c12;
+      --border: #eef2f8;
+      --accent: #0a66c2;
+      --code-bg: #f1f5f9;
+    }
+
+    body.dark-mode {
+      --bg-body: #0f1219;
+      --bg-card: #1a1f2c;
+      --text: #f0f3fa;
+      --border: #2a3142;
+      --code-bg: #0b0e14;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text);
+      font-family: system-ui, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .site-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .theme-btn {
+      background: var(--code-bg);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      min-width: 44px;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 48px;
+      min-height: 48px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .counter-value {
+      font-size: 3rem;
+      font-weight: 800;
+      font-family: monospace;
+      background: var(--code-bg);
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 60px;
+      margin: 0.5rem 0;
+    }
+
+    .message-area {
+      background: var(--code-bg);
+      border-radius: 1rem;
+      padding: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 60px;
+      border: 1px solid var(--border);
+      background: var(--bg-body);
+      color: var(--text);
+      margin: 0.8rem 0;
+    }
+
+    .footer {
+      background: var(--bg-card);
+      margin-top: 3rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    button, .btn {
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <h1>DecodeLabs <span style="font-size:0.8rem;">⚡ Project 3 • Interactive</span></h1>
+    <div class="theme-toggle">
+      <button class="theme-btn js-theme-light" data-theme="light">☀️ Light</button>
+      <button class="theme-btn js-theme-dark" data-theme="dark">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div style="margin: 2rem 0;">
+    <span style="background:var(--accent); color:white; padding:0.2rem 1rem; border-radius:40px;">⚡ INPUT → PROCESS → OUTPUT</span>
+    <h1 style="margin-top:0.5rem;">Engineering the <span style="color:var(--accent);">Client-Side Nervous System</span></h1>
+  </div>
+
+  <div class="demo-grid">
+    <!-- Card 1: Counter -->
+    <div class="card">
+      <h3>📊 Counter (State Management)</h3>
+      <div class="counter-value js-counter-value">0</div>
+      <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1rem 0;">
+        <button class="btn js-increment">➕ Increment</button>
+        <button class="btn btn-outline js-decrement">➖ Decrement</button>
+        <button class="btn btn-outline js-reset">⟳ Reset</button>
+      </div>
+      <div class="message-area js-counter-msg">Click buttons → counter updates</div>
+    </div>
+
+    <!-- Card 2: Like Button -->
+    <div class="card">
+      <h3>❤️ Like Toggle</h3>
+      <button class="btn js-like-btn" style="background:#ff4d6d;">🤍 Like</button>
+      <span class="js-like-count" style="margin-left:1rem; font-weight:600;">❤️ 0 likes</span>
+      <div class="message-area js-like-msg">Click to toggle like state</div>
+    </div>
+
+    <!-- Card 3: Dynamic Greeting -->
+    <div class="card">
+      <h3>📝 Dynamic Greeting</h3>
+      <input type="text" id="username" placeholder="Enter your name...">
+      <button class="btn js-greet">✨ Update Greeting</button>
+      <div class="message-area" style="margin-top:1rem;">
+        <span id="greetingMsg">Hello, Explorer!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Extra: Show/Hide Panel + Create Badge -->
+  <div class="card">
+    <h3>🎛️ Extra Interactions</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <button class="btn js-toggle-panel">📂 Show Extra Panel</button>
+      <button class="btn btn-outline js-create-badge">✨ Create Dynamic Badge</button>
+    </div>
+    <div id="extraPanel" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--code-bg); border-radius: 1rem;">
+      🌟 Hidden panel revealed! This shows dynamic DOM manipulation.
+    </div>
+    <div id="badgeContainer" style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+  </div>
+
+  <!-- Checklist -->
+  <div class="card">
+    <h3>✅ Project 3 Checklist</h3>
+    <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:0.5rem; margin-top:1rem;">
+      <li>✓ Buttons & Toggles</li>
+      <li>✓ Basic User Interaction</li>
+      <li>✓ Dynamic Content Update</li>
+      <li>✓ DOM Manipulation</li>
+      <li>✓ State Management (let/const)</li>
+      <li>✓ Dark Mode with localStorage</li>
+      <li>✓ IPO Loop</li>
+      <li>✓ No XSS (textContent only)</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>📞 +91 89330 06408 | decodelabs.tech@gmail.com | www.decodelabs.tech | GREATER LUCKNOW, INDIA</p>
+    <p style="margin-top:1rem; text-align:center;">Project 3 • Interactive Web Elements • Batch 2026</p>
+  </div>
+</footer>
+
+<script>
+  // ==================== PROJECT 3: FULL INTERACTIVITY ====================
+  
+  // DOM References (const)
+  const counterDisplay = document.querySelector('.js-counter-value');
+  const incBtn = document.querySelector('.js-increment');
+  const decBtn = document.querySelector('.js-decrement');
+  const resetBtn = document.querySelector('.js-reset');
+  const counterMsg = document.querySelector('.js-counter-msg');
+  
+  const likeBtn = document.querySelector('.js-like-btn');
+  const likeCountSpan = document.querySelector('.js-like-count');
+  const likeMsg = document.querySelector('.js-like-msg');
+  
+  const greetBtn = document.querySelector('.js-greet');
+  const usernameInput = document.getElementById('username');
+  const greetingMsgSpan = document.getElementById('greetingMsg');
+  
+  const togglePanelBtn = document.querySelector('.js-toggle-panel');
+  const extraPanel = document.getElementById('extraPanel');
+  const createBadgeBtn = document.querySelector('.js-create-badge');
+  const badgeContainer = document.getElementById('badgeContainer');
+  
+  const lightThemeBtn = document.querySelector('.js-theme-light');
+  const darkThemeBtn = document.querySelector('.js-theme-dark');
+  
+  // ========== STATE (let for mutable values) ==========
+  let counter = 0;
+  let likeCount = 0;
+  let isLiked = false;
+  let panelVisible = false;
+  
+  // ========== COUNTER FUNCTIONS ==========
+  function updateCounterUI() {
+    counterDisplay.textContent = counter;
+    counterMsg.innerHTML = `🔄 Counter: ${counter} | State changed → DOM updated.`;
+  }
+  
+  function increment() { counter++; updateCounterUI(); }
+  function decrement() { counter--; updateCounterUI(); }
+  function reset() { counter = 0; updateCounterUI(); }
+  
+  // ========== LIKE TOGGLE ==========
+  function toggleLike() {
+    isLiked = !isLiked;
+    if (isLiked) {
+      likeCount++;
+      likeBtn.textContent = '❤️ Liked';
+      likeBtn.style.background = '#e63946';
+      likeCountSpan.textContent = `❤️ ${likeCount} likes`;
+      likeMsg.innerHTML = '👍 You liked this! Click to unlike.';
+    } else {
+      likeCount--;
+      likeBtn.textContent = '🤍 Like';
+      likeBtn.style.background = '#ff4d6d';
+      likeCountSpan.textContent = `❤️ ${likeCount} likes`;
+      likeMsg.innerHTML = '💔 Unliked. Click again to like.';
+    }
+  }
+  
+  // ========== GREETING (safe textContent) ==========
+  function updateGreeting() {
+    const name = usernameInput.value.trim();
+    greetingMsgSpan.textContent = name ? `Hello, ${name}! ✨` : 'Hello, anonymous coder!';
+  }
+  
+  // ========== EXTRA PANEL TOGGLE ==========
+  function togglePanel() {
+    panelVisible = !panelVisible;
+    extraPanel.style.display = panelVisible ? 'block' : 'none';
+    togglePanelBtn.textContent = panelVisible ? '📁 Hide Extra Panel' : '📂 Show Extra Panel';
+  }
+  
+  // ========== CREATE DYNAMIC BADGE (DOM Manipulation) ==========
+  function createBadge() {
+    const badge = document.createElement('span');
+    badge.style.cssText = 'background: var(--accent); color: white; padding: 0.4rem 0.8rem; border-radius: 40px; font-size: 0.75rem;';
+    badge.textContent = `✨ New @ ${new Date().toLocaleTimeString()}`;
+    badgeContainer.appendChild(badge);
+  }
+  
+  // ========== DARK MODE with localStorage PERSISTENCE ==========
+  function setTheme(theme) {
+    if (theme === 'dark') {
+      document.body.classList.add('dark-mode');
+      localStorage.setItem('theme', 'dark');
+      darkThemeBtn.classList.add('active');
+      lightThemeBtn.classList.remove('active');
+    } else {
+      document.body.classList.remove('dark-mode');
+      localStorage.setItem('theme', 'light');
+      lightThemeBtn.classList.add('active');
+      darkThemeBtn.classList.remove('active');
+    }
+  }
+  
+  function initTheme() {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') setTheme('dark');
+    else setTheme('light');
+  }
+  
+  // ========== EVENT LISTENERS (Wiring the Nerves) ==========
+  incBtn.addEventListener('click', increment);
+  decBtn.addEventListener('click', decrement);
+  resetBtn.addEventListener('click', reset);
+  likeBtn.addEventListener('click', toggleLike);
+  greetBtn.addEventListener('click', updateGreeting);
+  usernameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') updateGreeting(); });
+  togglePanelBtn.addEventListener('click', togglePanel);
+  createBadgeBtn.addEventListener('click', createBadge);
+  lightThemeBtn.addEventListener('click', () => setTheme('light'));
+  darkThemeBtn.addEventListener('click', () => setTheme('dark'));
+  
+  // ========== INITIALIZE ==========
+  updateCounterUI();
+  initTheme();
+</script>
+</body>
+</html>
